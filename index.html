@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de Peso e Altura</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚖️ Peso e Altura</h1>
+  <button class="hamb" onclick="abrirMenu(event)" aria-label="Menu">☰</button>
+  <div id="menu">
+    <a onclick="mostrar('inicio')">🏠 Início</a>
+    <a onclick="mostrar('calc')">🧮 Calculadora</a>
+    <a onclick="mostrar('quiz')">❓ Quiz</a>
+    <a onclick="mostrar('como')">📘 Como funciona</a>
+    <a onclick="mostrar('tabela')">📊 Tabela</a>
+    <a onclick="mostrar('ideal')">🎯 Peso ideal</a>
+    <a onclick="mostrar('agua')">💧 Água</a>
+    <a onclick="mostrar('dicas')">💡 Dicas</a>
+    <a onclick="mostrar('curiosidades')">🔍 Curiosidades</a>
+  </div>
+</header>
+<main>
+  <section id="inicio" class="caixa">
+    <h2>Bem-vindo!</h2>
+    <div class="hero">⚖️📏</div>
+    <p>Este site calcula o seu <b>IMC (Índice de Massa Corporal)</b> com o seu peso e a sua altura e diz se você está abaixo, na média ou acima da média.</p>
+    <p>Use o menu <b>☰</b> no canto para explorar as outras páginas.</p>
+    <div class="atalhos">
+      <button onclick="mostrar('calc')">🧮 Calcular</button>
+      <button class="sec" onclick="mostrar('quiz')">❓ Fazer o quiz</button>
+    </div>
+  </section>
+
+  <section id="calc" class="caixa">
+    <h2>Calculadora</h2>
+    <label>Seu nome:</label>
+    <input type="text" id="nome" placeholder="Ex: Maria">
+    <label>Altura (em metros):</label>
+    <input type="text" inputmode="decimal" id="altura" placeholder="Ex: 1,70">
+    <label>Peso (em kg):</label>
+    <input type="text" inputmode="decimal" id="peso" placeholder="Ex: 70">
+    <button onclick="calcular()">Calcular</button>
+    <p id="resultado" class="resultado"></p>
+    <div class="escala">
+      <span id="seta">🔻</span>
+      <div class="barra">
+        <div style="flex:28;background:#4aa3df"></div>
+        <div style="flex:22;background:#4cb866"></div>
+        <div style="flex:17;background:#f0a030"></div>
+        <div style="flex:33;background:#e04c4c"></div>
+      </div>
+      <div class="leg"><span>10</span><span>18,5</span><span>25</span><span>30</span><span>40</span></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="caixa">
+    <h2>Quiz do IMC</h2>
+    <div id="quizBox"></div>
+  </section>
+
+  <section id="como" class="caixa">
+    <h2>Como funciona?</h2>
+    <p>O IMC relaciona o seu peso com a sua altura:</p>
+    <p class="resultado">IMC = peso ÷ (altura × altura)</p>
+    <p>Exemplo: 70 kg e 1,70 m</p>
+    <div class="passo"><b>1.</b> 1,70 × 1,70 = 2,89</div>
+    <div class="passo"><b>2.</b> 70 ÷ 2,89 = 24,2</div>
+    <div class="passo"><b>3.</b> 24,2 está entre 18,5 e 24,9, então está <b>na média</b>.</div>
+  </section>
+
+  <section id="tabela" class="caixa">
+    <h2>Tabela do IMC</h2>
+    <table>
+      <tr><th>IMC</th><th>Classificação</th><th>No site</th></tr>
+      <tr><td>Menos de 18,5</td><td>Magreza</td><td>Abaixo da média</td></tr>
+      <tr><td>18,5 a 24,9</td><td>Peso normal</td><td>Na média</td></tr>
+      <tr><td>25 a 29,9</td><td>Sobrepeso</td><td>Acima da média</td></tr>
+      <tr><td>30 ou mais</td><td>Obesidade</td><td>Acima da média</td></tr>
+    </table>
+  </section>
+
+  <section id="ideal" class="caixa">
+    <h2>Peso ideal</h2>
+    <p>Descubra a faixa de peso na média para a sua altura.</p>
+    <label>Altura (em metros):</label>
+    <input type="text" inputmode="decimal" id="altura2" placeholder="Ex: 1,70">
+    <button onclick="pesoIdeal()">Ver faixa ideal</button>
+    <p id="resultado2" class="resultado"></p>
+  </section>
+
+  <section id="agua" class="caixa">
+    <h2>Quanta água beber?</h2>
+    <p>Regra simples: cerca de 35 ml de água para cada kg de peso.</p>
+    <label>Peso (em kg):</label>
+    <input type="text" inputmode="decimal" id="peso3" placeholder="Ex: 70">
+    <button onclick="calcularAgua()">Calcular</button>
+    <p id="resultado3" class="resultado"></p>
+  </section>
+
+  <section id="dicas" class="caixa">
+    <h2>Dicas de saúde</h2>
+    <div class="grade">
+      <div class="foto"><span>🥗</span>Alimentação equilibrada</div>
+      <div class="foto"><span>🏃</span>Exercício toda semana</div>
+      <div class="foto"><span>💧</span>Beba bastante água</div>
+      <div class="foto"><span>😴</span>Durma de 7 a 8 horas</div>
+    </div>
+    <p><small>O IMC é só uma referência. Procure um profissional de saúde para uma avaliação completa.</small></p>
+  </section>
+
+  <section id="curiosidades" class="caixa">
+    <h2>Curiosidades</h2>
+    <div class="passo"><b>📜 Quem criou?</b> O matemático belga Adolphe Quetelet, no século XIX.</div>
+    <div class="passo"><b>🌍 Quem usa?</b> Médicos e nutricionistas, por ser rápido e barato.</div>
+    <div class="passo"><b>⚠️ Limitação:</b> o IMC não separa músculo de gordura. Um atleta pode ter IMC alto sem excesso de gordura.</div>
+    <div class="passo"><b>👶 Atenção:</b> crianças, gestantes e idosos usam outros critérios.</div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

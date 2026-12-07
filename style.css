@@ -1,0 +1,403 @@
+/* ==========================================================
+   ÍNDICE
+   1. Variáveis (cores e temas)
+   2. Base
+   3. Topo e menu
+   4. Caixas de conteúdo
+   5. Formulários e botões
+   6. Barra colorida do IMC
+   7. Tabela
+   8. Cartões e passos
+   9. Quiz
+   ========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS
+   ========================================================== */
+:root {
+  /* Cores do tema claro */
+  --bg: #eef3fb;
+  --card: #ffffff;
+  --txt: #1d2733;
+  --mut: #5d6b7b;
+  --soft: #f1f5fb;
+  --bord: #dbe4f0;
+
+  /* Cores de destaque */
+  --azul: #2f7de1;
+  --ok: #2e9e55;
+  --erro: #d64545;
+
+  /* Ajustes para telas com área segura (celulares) */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+
+/* Tema escuro automático (segue o aparelho) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1620;
+    --card: #18222f;
+    --txt: #e8eef6;
+    --mut: #9aa8b8;
+    --soft: #223041;
+    --bord: #2d3c50;
+    color-scheme: dark;
+  }
+}
+
+/* Tema escuro forçado */
+:root[data-theme="dark"] {
+  --bg: #0f1620;
+  --card: #18222f;
+  --txt: #e8eef6;
+  --mut: #9aa8b8;
+  --soft: #223041;
+  --bord: #2d3c50;
+  color-scheme: dark;
+}
+
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  margin: 0;
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.resultado {
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.hero {
+  text-align: center;
+  font-size: 64px;
+  margin: 6px 0;
+}
+
+.atalhos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+
+/* ==========================================================
+   3. TOPO E MENU
+   ========================================================== */
+header {
+  position: relative;
+  background: linear-gradient(135deg, #2f7de1, #6a5de8);
+  color: white;
+  text-align: center;
+  padding: 18px 56px;
+  box-shadow: 0 4px 16px rgba(47, 125, 225, 0.35);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* Botão ☰ no canto */
+.hamb {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: auto;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Lista de abas */
+#menu {
+  display: none;
+  position: absolute;
+  right: 10px;
+  top: calc(100% + 6px);
+  min-width: 210px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  overflow: hidden;
+  z-index: 10;
+}
+
+#menu a {
+  display: block;
+  padding: 13px 22px;
+  color: var(--txt);
+  font-weight: 600;
+  border-bottom: 1px solid var(--bord);
+  cursor: pointer;
+}
+
+#menu a:last-child {
+  border: none;
+}
+
+#menu a:hover {
+  background: var(--soft);
+  color: var(--azul);
+}
+
+
+/* ==========================================================
+   4. CAIXAS DE CONTEÚDO
+   ========================================================== */
+main {
+  display: flex;
+  justify-content: center;
+  padding: 18px 14px 40px;
+}
+
+.caixa {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  padding: 26px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(30, 60, 110, 0.12);
+  animation: entrada 0.3s ease;
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ==========================================================
+   5. FORMULÁRIOS E BOTÕES
+   ========================================================== */
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 14px;
+  font-size: 16px;
+  background: var(--soft);
+  color: var(--txt);
+  border: 2px solid var(--bord);
+  border-radius: 10px;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--azul);
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2f7de1, #4a6df0);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+/* Botão secundário (claro) */
+.sec {
+  background: var(--soft);
+  color: var(--azul);
+  border: 2px solid var(--bord);
+}
+
+
+/* ==========================================================
+   6. BARRA COLORIDA DO IMC
+   ========================================================== */
+.escala {
+  position: relative;
+  margin-top: 34px;
+}
+
+.barra {
+  display: flex;
+  height: 18px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.leg {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--mut);
+}
+
+#seta {
+  position: absolute;
+  top: -24px;
+  margin-left: -9px;
+  visibility: hidden;
+  transition: left 0.5s;
+}
+
+
+/* ==========================================================
+   7. TABELA
+   ========================================================== */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 10px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--bord);
+}
+
+th {
+  background: var(--azul);
+  color: white;
+}
+
+tr:last-child td {
+  border: none;
+}
+
+
+/* ==========================================================
+   8. CARTÕES E PASSOS
+   ========================================================== */
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.foto {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.foto span {
+  display: block;
+  font-size: 40px;
+}
+
+.passo {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-left: 5px solid var(--azul);
+  border-radius: 0 10px 10px 0;
+}
+
+
+/* ==========================================================
+   9. QUIZ
+   ========================================================== */
+.pq {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Barra de progresso */
+.prog {
+  height: 8px;
+  margin: 6px 0 16px;
+  background: var(--soft);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prog div {
+  height: 100%;
+  background: var(--azul);
+  transition: width 0.3s;
+}
+
+/* Alternativas */
+.op {
+  display: block;
+  margin: 8px 0;
+  text-align: left;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--txt);
+  border: 2px solid var(--bord);
+}
+
+.op.certo {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: white;
+}
+
+.op.errado {
+  background: var(--erro);
+  border-color: var(--erro);
+  color: white;
+}
+
+/* Explicação e nota final */
+.fb {
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.nota {
+  text-align: center;
+  font-size: 56px;
+}
